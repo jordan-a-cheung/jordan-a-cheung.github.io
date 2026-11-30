@@ -5,8 +5,6 @@ import Foot from '../components/Foot.jsx'
 // styles
 import '../App.css'
 
-// const url = 'https://api.weather.gov/points/47.6555,-122.303200'
-
 function Music() {
     return (
         <div>
