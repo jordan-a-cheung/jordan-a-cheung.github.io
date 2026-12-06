@@ -14,16 +14,16 @@ function Weather() {
     async function handleFetch() {
         try {
             const response = await fetch(url); // fetch from API
-            console.log(response);
+            // console.log(response);
             if (!response.ok) {
                 throw new Error(`Response status: ${response.status}`);
             }
 
             const result = await response.json();
 
-            console.log("temp? (deg F)", result["current"]["temperature_2m"]); // log parsed result to console
+            // console.log("temp? (deg F)", result["current"]["temperature_2m"]); // log parsed result to console
             setTemp(result["current"]["temperature_2m"]);
-            console.log("precip? (in)", result["current"]["precipitation"]);
+            // console.log("precip? (in)", result["current"]["precipitation"]);
             
             if (result["current"]["precipitation"] > 0) {
                 setPrecip("raining");
