@@ -8,7 +8,8 @@ function RecentsList(props) {
         <div className="recents">
             <h2>Recent Listens</h2>
             <ul className="recentsList">
-                {recentSongs.map(function(song) { // get all the songs from da api and put em in a list
+                {recentSongs.map(function(song) { 
+                    // get all the songs from da api and put em in a list
                     return (
                         <li key={song["id"]}>
                             {/* allow to add to personal list via button */}

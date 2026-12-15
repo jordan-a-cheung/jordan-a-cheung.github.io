@@ -22,11 +22,16 @@ function PersonalList(props) {
 
     const[status, setStatus] = useState(""); // so we can say we copied or not
 
+    // console.log("PersonalList ids:", savedSongs.map(function (song, index) {
+    //     return { index: index, id: song && song["id"], title: song && song["title"] };
+    // }));
+
     async function handleCopyLinks() {
         const urls = collectUrls(savedSongs); // get all the urls available
 
         if (urls.length == 0) {
             setStatus("No Spotify links to copy yet."); // if none, say so
+            return;
         }
 
         const textToCopy = urls.join("\n"); // all the urls put together! (newline separator)
@@ -37,7 +42,6 @@ function PersonalList(props) {
         } catch (error) {
             setStatus("Could not copy links.");
         }
-
     }
 
     return (
