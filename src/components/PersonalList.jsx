@@ -26,6 +26,13 @@ function PersonalList(props) {
     //     return { index: index, id: song && song["id"], title: song && song["title"] };
     // }));
 
+    function handleRemoveClick(song) {
+        setStatus("");
+        if (onRemove) {
+            onRemove(song);
+        }
+    }
+
     async function handleCopyLinks() {
         const urls = collectUrls(savedSongs); // get all the urls available
 
@@ -57,7 +64,7 @@ function PersonalList(props) {
                     {savedSongs.map(function (song) { // put all the song items in a list
                         return (
                             <li key={song["id"]}>
-                                <SongItem song={song} buttonText="Remove" onAction={onRemove}/>
+                                <SongItem song={song} buttonText="Remove" onAction={handleRemoveClick}/>
                             </li>
                         );
                     })}
