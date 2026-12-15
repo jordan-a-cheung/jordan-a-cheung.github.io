@@ -19,7 +19,7 @@ function About() {
                     I develop content and systems that empower humans to express themselves and find joy with beautiful, innovative, and accessible products.
                     <br /><br />
                     I am an avid choral singer, graphic novel reader, and rock climber with hundreds of music playlists!
-                    This site was last updated in <a href="https://open.spotify.com/playlist/6Dnw8und7r5k3dzfkmC2X4?si=7aab09d2a5bf4304">November 2026</a>.
+                    This site was last updated in <a href="https://open.spotify.com/playlist/4UdD8sC3an3GBg7taLlA8P?si=435622f3574249e0">December 2026</a>.
                     <br /><br />
                     <div className="disclaimer">
                       <i>Note: </i>

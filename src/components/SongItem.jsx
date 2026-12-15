@@ -14,7 +14,11 @@ function SongItem(props) {
         <div className="SongItem">
             <div className="SongDeets">
                 <h3>{song["title"]}</h3>
-                <p>by <i>{song["artist"]}</i></p> {song["album"] ? <p className="song-album">off <i>{song["album"]}</i></p> : null} 
+                <p>
+                    by {song["artist"]}
+                    {song["album"] ? <span className="song-album"> off <i>{song["album"]}</i></span> : null}
+                </p>
+                {/* <p>by <i>{song["artist"]}</i></p> {song["album"] ? <p className="song-album">off <i>{song["album"]}</i></p> : null}  */}
                 {/* if there's an album, show title */}
                
             </div>

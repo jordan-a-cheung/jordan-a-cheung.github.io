@@ -37,7 +37,7 @@ function PersonalList(props) {
         const urls = collectUrls(savedSongs); // get all the urls available
 
         if (urls.length == 0) {
-            setStatus("No Spotify links to copy yet."); // if none, say so
+            setStatus("No Spotify links to copy."); // if none, say so
             return;
         }
 
@@ -45,7 +45,7 @@ function PersonalList(props) {
 
         try {
             await navigator.clipboard.writeText(textToCopy); // copy! https://developer.mozilla.org/en-US/docs/Web/API/Clipboard/writeText
-            setStatus("Copied " + urls.length + " of " + savedSongs.length + " songs (which have Spotify links available).")
+            setStatus("Copied links to " + urls.length + " of " + savedSongs.length + " songs.")
         } catch (error) {
             setStatus("Could not copy links.");
         }
@@ -53,22 +53,21 @@ function PersonalList(props) {
 
     return (
         <div className="PersonalList">
-            <h2>Your List</h2>
+            <h2>Your list</h2>
             <div className="copyLinks">
-                <button type="button" onClick={handleCopyLinks}>Copy available Spotify links</button>
-                <p>You can copy and paste these links into a Spotify playlist to add them. {status}</p>
+                <p> <button type="button" onClick={handleCopyLinks}>Copy Spotify links</button> {status}</p>
             </div>
 
             {savedSongs.length == 0 ? (<p>Your list is empty.</p>) : ( // say there are no songs to copy from OR
-                <ul className="personalSongs">
+                <div className="personalSongs">
                     {savedSongs.map(function (song) { // put all the song items in a list
                         return (
-                            <li key={song["id"]}>
+                            <div key={song["id"]}>
                                 <SongItem song={song} buttonText="Remove" onAction={handleRemoveClick}/>
-                            </li>
+                            </div>
                         );
                     })}
-                </ul>
+                </div>
             )}
 
         </div>

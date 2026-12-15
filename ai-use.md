@@ -1,8 +1,9 @@
 # AI Use Documentation
 
 I used AI (chatbots, not embedded/builder tools) for help with coding this site.
-1. https://share.gemini.google/KTkgbNafjfea (fixing deployment to GitHub pages)
+1. https://share.gemini.google/KTkgbNafjfea (fixing deployment to GitHub pages, which I am no longer using)
 2. https://share.gemini.google/nIQnmus1blok (guidance for timeline and building)
+3. https://share.gemini.google/uRyiLl718F0P (style sheet tweaking)
 
 ## 2: Guidance for timeline and building
 Gemini helped me architect my Music app by doing things like:
@@ -22,3 +23,9 @@ I ultimately:
 - Read over each line and made sure I understood what was happening
 - Commented my code so I can understand it later
 - Created a diagram to describe how the app works
+
+## 3: Style sheet tweaking
+Gemini provided CSS style rules for my app based on the style I described. I ultimately:
+- Read over each line and made sure I understood what was happening
+- Saved the files and closely checked my localhost site to ensure things were appearing as desired
+- Checked for responsiveness using the developer console to stretch and smoosh the screen

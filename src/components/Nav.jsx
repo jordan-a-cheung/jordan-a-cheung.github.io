@@ -7,11 +7,10 @@ import '../App.css'
 function Nav() {
     return (
         <nav className="nav-bar">
-            <h1>
-                <div className="wordmark">
+            <div className="wordmark">
                 <a href="/">Jordan Cheung</a>
-                </div>
-            </h1>
+            </div>
+            <a href="/music">Music Discovery (Beta)</a>
             <a href={resume} target="_blank">Resumé</a>
             {/* <a href="https://docs.google.com/document/d/1ZY5kjMerwqb-nljdBu77oV2R3gXiWMTi0CKA6PhmHTw/edit?usp=sharing" target="_blank">Writing</a> */}
             {/* <div class="subnav">Honors Portfolio

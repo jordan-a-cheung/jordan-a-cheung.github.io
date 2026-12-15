@@ -283,14 +283,22 @@ function Music() {
         <div>
             <Nav />
             <header>
-                <button className="logOut" onClick={logOutUser}>Sign out</button>
+                <h1>Music app</h1>
+                <button className="logOut" onClick={logOutUser}>Log out</button>
                 {/* <p>New user? Sign up <Link to="/signup">{"here"}</Link></p> */}
             </header>
-            <h1>Music app</h1>
+            <p>
+                This dashboard displays songs I've recently listened to (as supplied by <a href="https://listenbrainz.readthedocs.io/en/latest/users/api/index.html">
+                the ListenBrainz API</a>).
+                Site visitors can add songs of interest to their own list, then copy the Spotify links.
+                In Spotify's desktop app, you can copy and paste links into a Spotify playlist to add them.
+            </p>
             <br />
-            <PersonalList savedSongs={userList} onRemove={handleRemove} />
-            <RecentsList recentSongs={songs} onAdd={handleAdd}/>
             <p>Saved: {userList.length}</p>
+            <div className="lists-container">
+                <PersonalList savedSongs={userList} onRemove={handleRemove} />
+                <RecentsList recentSongs={songs} onAdd={handleAdd}/>
+            </div>
             <Foot />
         </div>
     )

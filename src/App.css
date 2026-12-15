@@ -10,7 +10,6 @@ body {
   font-family: Arial, Helvetica, sans-serif;
   font-size: 1rem;
   align-items: center;
-  /* min-height: 100vh; */
   width: 80vw;
   max-width: 1000px;
   padding: 2rem;
@@ -90,7 +89,149 @@ a:link {
 }
 
 a:visited {
-  color:darkorchid;
+  color: saddlebrown;
+}
+
+h1, h2 {
+  margin-bottom: .75rem;
+}
+
+/* match nav */
+button {
+  font-family: Helvetica, Arial, sans-serif;
+  font-size: 0.95rem;
+  background-color: darkred;
+  color: white;
+  border: 1.5px solid darkred;
+  padding: 0.5rem 1rem;
+  cursor: pointer;
+}
+
+button:hover {
+  background-color: white;
+  color: black;
+  border: 1.5px solid darkred;
+}
+
+header {
+  display:flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: .75rem;
+}
+
+.lists-container {
+  display: flex;
+  gap: 2rem;
+  align-items: flex-start;
+  margin-block: 1.5rem;
+}
+
+.PersonalList,
+.recents {
+  flex: 1;
+  min-width: 0; /* Prevents long song/album titles from blowing out the 50/50 split */
+}
+
+@media (width < 900px) {
+  .lists-container {
+    flex-direction: column;
+  }
+
+  .PersonalList,
+  .recents {
+    width: 100%;
+  }
+}
+
+.copyLinks {
+  margin-bottom: 1rem;
+}
+
+.copyLinks p {
+  margin-top: 0.5rem;
+  font-size: 0.9rem;
+}
+
+.personalSongs,
+.recentsList {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.SongItem {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.75rem 1rem;
+  border: 1px solid lightslategray;
+  min-height: 5.5rem; /* Keeps cards uniform even when a song has no album */
+}
+
+.SongItem:hover {
+  border-color: darkred;
+}
+
+.SongDeets {
+  flex: 1;
+  min-width: 0;
+}
+
+.SongDeets h3 {
+  font-size: 1rem;
+  margin-bottom: 0.25rem;
+}
+
+.SongDeets p {
+  font-size: 0.9rem;
+}
+
+.SongItem button {
+  flex-shrink: 0; /* Keeps the Add/Remove button from squishing on narrow screens */
+}
+
+.userDialog {
+  max-width: 400px;
+  margin: 2rem auto;
+  padding: 1.5rem;
+  border: 1px solid lightslategray;
+}
+
+.userDialog form {
+  display: flex;
+  flex-direction: column;
+  margin: .5rem 0;
+}
+
+.userDialog br {
+  display: none; /* Let flex gap handle vertical spacing cleanly */
+}
+
+.userDialog label {
+  margin-bottom: 0.25rem;
+  font-weight: bold;
+}
+
+.userDialog input {
+  font-family: Helvetica, Arial, sans-serif;
+  font-size: 1rem;
+  padding: 0.5rem;
+  margin-bottom: 1rem;
+  border: 1px solid lightslategray;
+}
+
+.userDialog input:focus {
+  outline: none;
+  border: 1.5px solid darkred;
+}
+
+.error {
+  color: darkred;
+  margin-top: 0.75rem;
+  font-weight: bold;
 }
 
 .grid {
