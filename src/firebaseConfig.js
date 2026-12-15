@@ -5,16 +5,16 @@
 // Only variables whose names start with VITE_ are available in browser code.
 // Nothing to change in this file. See "Setup" in README.md.
 
-const keysMissing =
-  !import.meta.env.VITE_FIREBASE_API_KEY ||
-  import.meta.env.VITE_FIREBASE_API_KEY === "PASTE_YOURS_HERE";
+// const keysMissing =
+//   !import.meta.env.VITE_FIREBASE_API_KEY ||
+//   import.meta.env.VITE_FIREBASE_API_KEY === "PASTE_YOURS_HERE";
 
-if (keysMissing) {
-  console.error(
-    "Firebase keys not found. Create a .env.local file as described in README.md (Setup, step 3), " +
-      "then restart the dev server."
-  );
-}
+// if (keysMissing) {
+//   console.error(
+//     "Firebase keys not found. Create a .env.local file as described in README.md (Setup, step 3), " +
+//       "then restart the dev server."
+//   );
+// }
 
 export const firebaseConfig = {
   // The "missing-api-key" placeholder lets the pages load before you add your keys,
