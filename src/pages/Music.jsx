@@ -179,9 +179,29 @@ function Music() {
     const [showShortcuts, setShowShortcuts] = useState(false);
     const [activeList, setActiveList] = useState("recents");
     const [selectedIndex, setSelectedIndex] = useState(null);
+    const [isMobileViewport, setIsMobileViewport] = useState(function () {
+        return typeof window !== "undefined" && window.matchMedia("(max-width: 899px)").matches;
+    });
     const pendingPersonalFocusRef = useRef(null);
     const keyHandlerRef = useRef(null);
     const navigate = useNavigate();
+
+    const shortcutsActive = shortcutsEnabled && !isMobileViewport;
+
+    useEffect(() => {
+        const mediaQuery = window.matchMedia("(max-width: 899px)");
+        function handleMediaChange(event) {
+            setIsMobileViewport(event.matches);
+            if (event.matches) {
+                setShowShortcuts(false);
+                setSelectedIndex(null);
+            }
+        }
+        mediaQuery.addEventListener("change", handleMediaChange);
+        return function () {
+            mediaQuery.removeEventListener("change", handleMediaChange);
+        };
+    }, []);
 
     function announce(message) {
         setAnnouncement("");
@@ -440,7 +460,7 @@ function Music() {
                 return;
             }
 
-            if (!shortcutsEnabled) {
+            if (!shortcutsEnabled || isMobileViewport) {
                 return;
             }
 
@@ -628,9 +648,9 @@ function Music() {
                         pendingRemoveIds={pendingRemoveIds}
                         copyStatus={copyStatus}
                         onCopyLinks={handleCopyLinks}
-                        shortcutsEnabled={shortcutsEnabled}
-                        isActiveList={shortcutsEnabled && activeList === "personal"}
-                        selectedIndex={selectedIndex}
+                        shortcutsEnabled={shortcutsActive}
+                        isActiveList={shortcutsActive && activeList === "personal"}
+                        selectedIndex={shortcutsActive ? selectedIndex : null}
                         onSelectSong={handleSelectSong}
                     />
                     <RecentsList
@@ -641,30 +661,32 @@ function Music() {
                         pendingAddIds={pendingAddIds}
                         isLoading={isLoadingRecents}
                         error={recentsError}
-                        shortcutsEnabled={shortcutsEnabled}
-                        isActiveList={shortcutsEnabled && activeList === "recents"}
-                        selectedIndex={selectedIndex}
+                        shortcutsEnabled={shortcutsActive}
+                        isActiveList={shortcutsActive && activeList === "recents"}
+                        selectedIndex={shortcutsActive ? selectedIndex : null}
                         onSelectSong={handleSelectSong}
                     />
                 </div>
             </main>
-            <ShortcutsPanel
-                isOpen={showShortcuts}
-                shortcutsEnabled={shortcutsEnabled}
-                onToggleOpen={function () {
-                    setShowShortcuts(function (prev) { return !prev; });
-                }}
-                onClose={function () {
-                    setShowShortcuts(false);
-                }}
-                onToggleEnabled={function (enabled) {
-                    setShortcutsEnabled(enabled);
-                    if (!enabled) {
-                        setSelectedIndex(null);
-                    }
-                    announce(enabled ? "Single-key shortcuts enabled." : "Single-key shortcuts disabled.");
-                }}
-            />
+            {!isMobileViewport && (
+                <ShortcutsPanel
+                    isOpen={showShortcuts}
+                    shortcutsEnabled={shortcutsEnabled}
+                    onToggleOpen={function () {
+                        setShowShortcuts(function (prev) { return !prev; });
+                    }}
+                    onClose={function () {
+                        setShowShortcuts(false);
+                    }}
+                    onToggleEnabled={function (enabled) {
+                        setShortcutsEnabled(enabled);
+                        if (!enabled) {
+                            setSelectedIndex(null);
+                        }
+                        announce(enabled ? "Single-key shortcuts enabled." : "Single-key shortcuts disabled.");
+                    }}
+                />
+            )}
             <Foot />
         </div>
     )

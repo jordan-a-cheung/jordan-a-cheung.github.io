@@ -365,6 +365,27 @@ kbd {
   cursor: pointer;
 }
 
+@media (max-width: 899px) {
+  .music-page {
+    padding-bottom: 0;
+  }
+
+  .shortcuts-corner,
+  .song-shortcut-badge,
+  .active-list-badge {
+    display: none;
+  }
+
+  .SongItem--selected {
+    border: 1px solid lightslategray;
+    background-color: transparent;
+  }
+
+  .SongItem--selected:focus-within {
+    border-color: darkred;
+  }
+}
+
 .userDialog {
   max-width: 400px;
   margin: 2rem auto;
