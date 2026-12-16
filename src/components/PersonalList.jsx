@@ -1,76 +1,83 @@
-import { useState } from "react"
-
 import SongItem from "./SongItem"
+import { handleSongListKeyDown } from "../utils/songListNavigation"
 
-// get all the links
-function collectUrls(songs) { 
-    const urls = []; // start with an empty array
-
-    for (let i=0; i<songs.length; i=i+1) {
-        const song = songs[i]; // go through each song in the list
-        const url = song["spotifyUrl"]; // the metadata from Music, not from the json!!!!!!
-        if (url) { // if it has a link, add it ot the array!
-            urls.push(url);
-        }
-    }
-    return urls;
-}
-
-function PersonalList(props) {
-    const savedSongs = props["savedSongs"] || [];
-    const onRemove = props["onRemove"];
-
-    const[status, setStatus] = useState(""); // so we can say we copied or not
-
-    // console.log("PersonalList ids:", savedSongs.map(function (song, index) {
-    //     return { index: index, id: song && song["id"], title: song && song["title"] };
-    // }));
-
-    function handleRemoveClick(song) {
-        setStatus("");
-        if (onRemove) {
-            onRemove(song);
-        }
-    }
-
-    async function handleCopyLinks() {
-        const urls = collectUrls(savedSongs); // get all the urls available
-
-        if (urls.length == 0) {
-            setStatus("No Spotify links to copy."); // if none, say so
-            return;
-        }
-
-        const textToCopy = urls.join("\n"); // all the urls put together! (newline separator)
-
-        try {
-            await navigator.clipboard.writeText(textToCopy); // copy! https://developer.mozilla.org/en-US/docs/Web/API/Clipboard/writeText
-            setStatus("Copied links to " + urls.length + " of " + savedSongs.length + " songs.")
-        } catch (error) {
-            setStatus("Could not copy links.");
-        }
-    }
-
+function PersonalList({
+    savedSongs = [],
+    onRemove,
+    pendingRemoveIds = [],
+    copyStatus = "",
+    onCopyLinks,
+    shortcutsEnabled = false,
+    isActiveList = false,
+    selectedIndex = null,
+    onSelectSong,
+}) {
     return (
-        <div className="PersonalList">
-            <h2>Your list</h2>
+        <section
+            className={isActiveList ? "PersonalList list-section--active" : "PersonalList"}
+            aria-labelledby="personal-list-heading"
+        >
+            <div className="list-heading-row">
+                <h2 id="personal-list-heading" tabIndex={-1}>Your list</h2>
+                {isActiveList && (
+                    <span className="active-list-badge" aria-hidden="true">
+                        Shortcuts 1–0
+                    </span>
+                )}
+            </div>
             <div className="copyLinks">
-                <p> <button type="button" onClick={handleCopyLinks}>Copy Spotify links</button> {status}</p>
+                <button
+                    type="button"
+                    onClick={onCopyLinks}
+                    aria-describedby={copyStatus ? "copy-links-status" : undefined}
+                    aria-keyshortcuts={shortcutsEnabled ? "c" : undefined}
+                >
+                    Copy Spotify links
+                </button>
+                <p id="copy-links-status" role="status" aria-live="polite" aria-atomic="true">
+                    {copyStatus}
+                </p>
             </div>
 
-            {savedSongs.length == 0 ? (<p>Your list is empty.</p>) : ( // say there are no songs to copy from OR
-                <div className="personalSongs">
-                    {savedSongs.map(function (song) { // put all the song items in a list
+            {savedSongs.length == 0 ? (
+                <p id="personal-empty-state" tabIndex={-1}>Your list is empty.</p>
+            ) : ( // say there are no songs to copy from OR
+                <ul
+                    className="personalSongs"
+                    aria-labelledby="personal-list-heading"
+                    onKeyDown={handleSongListKeyDown}
+                >
+                    {savedSongs.map(function (song, index) { // put all the song items in a list
+                        const isPending = pendingRemoveIds.includes(song["id"]);
+                        const shortcutNumber = isActiveList && index < 10
+                            ? (index === 9 ? "0" : String(index + 1))
+                            : null;
                         return (
-                            <div key={song["id"]}>
-                                <SongItem song={song} buttonText="Remove" onAction={handleRemoveClick}/>
-                            </div>
+                            <li key={song["id"]}>
+                                <SongItem
+                                    song={song}
+                                    listName="personal"
+                                    index={index}
+                                    buttonText={isPending ? "Removing..." : "Remove"}
+                                    actionAriaLabel={`Remove ${song["title"]} by ${song["artist"]} from your list`}
+                                    isAriaDisabled={isPending}
+                                    shortcutNumber={shortcutNumber}
+                                    isSelected={isActiveList && selectedIndex === index}
+                                    actionShortcutKey={shortcutsEnabled ? "r" : undefined}
+                                    onFocusItem={function () {
+                                        if (onSelectSong) {
+                                            onSelectSong("personal", index);
+                                        }
+                                    }}
+                                    onAction={isPending ? undefined : onRemove}
+                                />
+                            </li>
                         );
                     })}
-                </div>
+                </ul>
             )}
 
-        </div>
+        </section>
     )
 }
 
