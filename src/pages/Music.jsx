@@ -283,13 +283,15 @@ function Music() {
         <div>
             <Nav />
             <header>
-                <h1>Music app</h1>
+                <h1>Music discovery app</h1>
                 <button className="logOut" onClick={logOutUser}>Log out</button>
                 {/* <p>New user? Sign up <Link to="/signup">{"here"}</Link></p> */}
             </header>
             <p>
                 This dashboard displays songs I've recently listened to (as supplied by <a href="https://listenbrainz.readthedocs.io/en/latest/users/api/index.html">
                 the ListenBrainz API</a>).
+                The number of songs displayed may vary. The original list is ten songs, but I deduplicate repeats and remove
+                any songs that don't have Spotify links in their metadata.
                 Site visitors can add songs of interest to their own list, then copy the Spotify links.
                 In Spotify's desktop app, you can copy and paste links into a Spotify playlist to add them.
             </p>
